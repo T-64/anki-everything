@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Anki Everything · demo</title>
+    <meta name="description" content="Photograph anything, get one Anki card that teaches it. A clickable demo with made-up sample photos." />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="frame.css" />
+  </head>
+  <body data-state-key="ae-demo-state-v1" data-lang-key="ae-lang">
+    <div class="frame">
+      <header class="top ui">
+        <a href="https://zhaoqingtan.de/projects/anki-everything/">← Zhaoqing Tan</a>
+        <div class="right">
+          <span class="lang"><button data-lang="en">EN</button><button data-lang="zh">中文</button></span>
+          <button class="reset">Reset</button>
+        </div>
+      </header>
+      <header class="mobile-bar ui">
+        <a href="https://zhaoqingtan.de/projects/anki-everything/">← Zhaoqing Tan</a>
+        <div class="right">
+          <span class="lang"><button data-lang="en">EN</button><button data-lang="zh">中文</button></span>
+          <button class="about" data-open="Tour" data-close="Back to app">Tour</button>
+        </div>
+      </header>
+
+      <div class="panel">
+        <nav class="side left card" aria-label="Tour">
+          <p class="label">Try</p>
+          <ol class="tour">
+            <li><button class="step" data-step="review">Check a draft</button></li>
+            <li><button class="step" data-step="photo">Take a photo</button></li>
+            <li><button class="step" data-step="card">See the card</button></li>
+            <li><button class="step" data-step="prompt">Your own prompt</button></li>
+          </ol>
+          <p class="hint ui">or just tap around</p>
+        </nav>
+
+        <aside class="side right">
+          <div class="card">
+            <p class="label">How it works <button class="close" aria-label="Hide">×</button></p>
+            <ol class="flow">
+              <li>Photo<small>Android app</small></li>
+              <li>Background queue<small>Cloudflare Worker</small></li>
+              <li>Vision model<small>follows your prompt</small></li>
+              <li>Your check<small>keep or drop each word</small></li>
+              <li>AnkiDroid<small>card written directly</small></li>
+            </ol>
+            <ul class="stack"><li>React</li><li>Capacitor</li><li>Workers</li><li>D1 · R2 · Queues</li><li>Vision LLM</li></ul>
+            <div class="card-foot ui">
+              <span>Made-up data, runs in your browser</span>
+              <a href="https://github.com/T-64/anki-everything">Code ↗</a>
+            </div>
+          </div>
+          <button class="reopen ui">How it works</button>
+        </aside>
+      </div>
+
+      <main class="center">
+        <div class="title">
+          <h1>Anki Everything</h1>
+          <p class="ui">Photograph anything, get one Anki card that teaches it.</p>
+        </div>
+        <div class="phone"><iframe id="app" title="Anki Everything demo"></iframe></div>
+      </main>
+    </div>
+    <script src="frame.js"></script>
+  </body>
+</html>

@@ -66,7 +66,7 @@ export const zh = {
     retry: "重新识别",
     discard: "丢弃",
     discardConfirm: "丢弃这张？",
-    question: "你的问题",
+    question: "你的问题：",
     chunks: "意群",
     grammar: "语法",
     words: "单词",

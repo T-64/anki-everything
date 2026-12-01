@@ -84,7 +84,10 @@ const webBridge: AnkiBridge = {
   addNote: unavailable,
 };
 
-export const bridge: AnkiBridge = Capacitor.isNativePlatform() ? nativeBridge() : webBridge;
+export let bridge: AnkiBridge = Capacitor.isNativePlatform() ? nativeBridge() : webBridge;
+
+/** demo 构建换成模拟的 AnkiDroid（src/demo/bridge.ts） */
+export const replaceBridge = (next: AnkiBridge) => void (bridge = next);
 
 export const noteTypeSpec = (deck: string): NoteTypeSpec => ({
   name: NOTETYPE.name,

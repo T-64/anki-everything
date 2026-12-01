@@ -165,7 +165,7 @@ export function renderBack(card: CardData, question: string | null): string {
   if (phrases.length > 0) parts.push(section(cardCopy.phrases, phrases.map(renderItem).join("")));
   if (card.grammar_note) parts.push(section(cardCopy.grammar, div("ae-grammar", escapeHtml(card.grammar_note))));
   if (question && card.answer) {
-    parts.push(div("ae-qa", div("ae-q", `${cardCopy.question}：${escapeHtml(question)}`) + div("ae-a", escapeHtml(card.answer))));
+    parts.push(div("ae-qa", div("ae-q", `${cardCopy.question}${escapeHtml(question)}`) + div("ae-a", escapeHtml(card.answer))));
   }
   return parts.join("\n");
 }
@@ -180,7 +180,7 @@ export function noteFront(card: Pick<NoteCard, "front" | "highlights">): string 
 export function renderNoteBack(card: NoteCard, question: string | null): string {
   const parts = card.back.trim() ? [div("ae-md", renderMarkdown(card.back))] : [];
   if (question && card.answer) {
-    parts.push(div("ae-qa", div("ae-q", `${cardCopy.question}：${escapeHtml(question)}`) + div("ae-a", escapeHtml(card.answer))));
+    parts.push(div("ae-qa", div("ae-q", `${cardCopy.question}${escapeHtml(question)}`) + div("ae-a", escapeHtml(card.answer))));
   }
   return parts.join("\n");
 }

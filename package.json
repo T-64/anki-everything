@@ -8,6 +8,8 @@
     "dev": "vite",
     "build": "vite build",
     "build:app": "vite build --mode app && cap sync android",
+    "demo": "vite --mode demo",
+    "build:demo": "vite build --mode demo",
     "apk": "npm run build:app && cd android && ./gradlew assembleDebug",
     "typecheck": "tsc --noEmit",
     "format": "prettier --write .",

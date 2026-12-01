@@ -123,7 +123,7 @@ function Analyzing({ capture }: { capture: CaptureView }) {
       <p>{copy.detail.analyzing}</p>
       {capture.question && (
         <p className="muted">
-          {copy.detail.question}：{capture.question}
+          {copy.detail.question}{capture.question}
         </p>
       )}
     </div>
@@ -376,7 +376,7 @@ function Editor({ capture, card: initial, onChange }: { capture: LanguageCapture
         {capture.question && card.answer && (
           <div className="qa">
             <p className="qa-q">
-              {copy.detail.question}：{capture.question}
+              {copy.detail.question}{capture.question}
             </p>
             <p className="qa-a">{card.answer}</p>
           </div>
@@ -590,7 +590,7 @@ function NoteEditor({ capture, card: initial, onChange }: { capture: NoteCapture
         {capture.question && card.answer && (
           <div className="qa">
             <p className="qa-q">
-              {copy.detail.question}：{capture.question}
+              {copy.detail.question}{capture.question}
             </p>
             <p className="qa-a">{card.answer}</p>
           </div>
