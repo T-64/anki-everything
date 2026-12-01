@@ -8,8 +8,18 @@
   const aboutButtons = document.querySelectorAll(".about");
   const steps = document.querySelectorAll("[data-step]");
   const store = {
-    get: (key) => { try { return localStorage.getItem(key); } catch { return null; } },
-    set: (key, value) => { try { localStorage.setItem(key, value); } catch {} },
+    get: (key) => {
+      try {
+        return localStorage.getItem(key);
+      } catch {
+        return null;
+      }
+    },
+    set: (key, value) => {
+      try {
+        localStorage.setItem(key, value);
+      } catch {}
+    },
   };
   let lang = store.get(langKey) === "zh" ? "zh" : "en";
 

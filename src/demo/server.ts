@@ -41,7 +41,9 @@ function languageCard(sample: LanguageSample, focus: number[], asked = true): Ca
     unreadable: null,
     focus_ids: [...focus].sort((a, b) => a - b),
     // "Dear tenants," + "On Monday…" → "Dear tenants, on Monday…"
-    translation: pieces.map((piece) => piece.translation).reduce((all, next) => (all === "" ? next : all.endsWith(",") ? `${all} ${next[0].toLowerCase()}${next.slice(1)}` : `${all} ${next}`), ""),
+    translation: pieces
+      .map((piece) => piece.translation)
+      .reduce((all, next) => (all === "" ? next : all.endsWith(",") ? `${all} ${next[0].toLowerCase()}${next.slice(1)}` : `${all} ${next}`), ""),
     chunks: pieces.flatMap((piece) => piece.chunks),
     grammar_note: pieces.find((piece) => piece.grammar)?.grammar ?? null,
     items: items.map((item) => ({ ...item, selected: true })),
@@ -69,7 +71,14 @@ function finished(entry: Entry): CaptureView {
 function seedEntry(name: string, ago: number, status: Status): Entry {
   const sample = samples[name];
   const id = `demo-${name}`;
-  const entry: Entry = { view: { ...base(id, sample.mode, iso(ago), "analyzing", sample.question), card: null } as CaptureView, sample: name, original: null, thumb: null, cardImage: null, readyAt: 0 };
+  const entry: Entry = {
+    view: { ...base(id, sample.mode, iso(ago), "analyzing", sample.question), card: null } as CaptureView,
+    sample: name,
+    original: null,
+    thumb: null,
+    cardImage: null,
+    readyAt: 0,
+  };
   const done = (sample.mode === "manual" ? { ...entry.view, status: "draft", card: sample.card } : finished(entry)) as CaptureView;
   entry.view = status === "in_anki" ? { ...done, status: "in_anki", anki_note_id: 1700000000000 + Math.round(ago), anki_device: "demo-phone" } : done;
   return entry;
@@ -123,8 +132,10 @@ const examples =
           "Turn what's in the photo into one flashcard. It may be a plant, a painting, a dish, a slide, a manual, anything I want to remember.\n\n- Front: the one thing to remember, a name or one sentence.\n- Back: how to recognise it, one or two interesting facts; short lines and lists.\n- If you're not sure, say so. Don't make things up.",
       }
     : {
-        language: "你是一位耐心的语言老师。学生在日常生活里遇到看不懂的外语（标签、菜单、通知、信件、截图），拍下来请你讲解。\n\n- 挑日常最有用的句子和词，不要挑生僻的。\n- 讲解简短、口语化，像在旁边小声提醒。\n- 复合词和派生词拆开讲，帮助记忆。\n- 有英语同源词时一定提到。",
-        general: "你帮我把照片里的东西做成一张记忆卡。照片可能是植物、画、菜、课件、说明书或任何我想记住的东西。\n\n- 正面：我要记住的那一样东西，一个名字或一句话。\n- 背面：认出它的要点、一两个有意思的事实；用短句和列表，不超过 120 字。\n- 不确定就直说，不要编。",
+        language:
+          "你是一位耐心的语言老师。学生在日常生活里遇到看不懂的外语（标签、菜单、通知、信件、截图），拍下来请你讲解。\n\n- 挑日常最有用的句子和词，不要挑生僻的。\n- 讲解简短、口语化，像在旁边小声提醒。\n- 复合词和派生词拆开讲，帮助记忆。\n- 有英语同源词时一定提到。",
+        general:
+          "你帮我把照片里的东西做成一张记忆卡。照片可能是植物、画、菜、课件、说明书或任何我想记住的东西。\n\n- 正面：我要记住的那一样东西，一个名字或一句话。\n- 背面：认出它的要点、一两个有意思的事实；用短句和列表，不超过 120 字。\n- 不确定就直说，不要编。",
       };
 
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
@@ -175,7 +186,10 @@ async function handle(method: string, path: string, query: URLSearchParams, body
     await wait(500);
     const manual = input.mode === "manual";
     const entry: Entry = {
-      view: { ...base(input.id, input.mode, new Date().toISOString(), manual ? "draft" : "analyzing", manual ? null : input.question), card: manual ? { front: "", highlights: [], back: "", answer: null, unreadable: null } : null } as CaptureView,
+      view: {
+        ...base(input.id, input.mode, new Date().toISOString(), manual ? "draft" : "analyzing", manual ? null : input.question),
+        card: manual ? { front: "", highlights: [], back: "", answer: null, unreadable: null } : null,
+      } as CaptureView,
       // a sample photo keeps pointing at its file instead of storing a copy
       sample,
       original: sample ? null : input.image,
@@ -220,7 +234,16 @@ async function handle(method: string, path: string, query: URLSearchParams, body
       const text = (input.text ?? "").trim();
       const lower = text.toLowerCase();
       const known = allItems(sample).find((item) => item.lemma.toLowerCase().includes(lower) || item.surface.some((part) => part.toLowerCase() === lower));
-      const item: Item = known ?? { kind: "word", surface: [text], lemma: text, plural: null, zh: lang === "en" ? "(the model would explain this word here)" : "（这里会是模型的讲解）", parts: null, en: null, note: demoMessage };
+      const item: Item = known ?? {
+        kind: "word",
+        surface: [text],
+        lemma: text,
+        plural: null,
+        zh: lang === "en" ? "(the model would explain this word here)" : "（这里会是模型的讲解）",
+        parts: null,
+        en: null,
+        note: demoMessage,
+      };
       if (input.card.items.length >= 12) return error("too_many_items", 400);
       card = { ...input.card, items: [...input.card.items, { ...item, selected: true }] };
     }

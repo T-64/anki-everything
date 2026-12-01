@@ -12,7 +12,12 @@ import { queueSample } from "./server";
 
 const text =
   lang === "en"
-    ? { button: "Sample photos", title: "Try a sample photo", hint: "No model is connected, so these stand in for your camera. Your own photo works with “No AI”.", names: { letter: "Notice in the stairwell", attention: "Lecture slide" } }
+    ? {
+        button: "Sample photos",
+        title: "Try a sample photo",
+        hint: "No model is connected, so these stand in for your camera. Your own photo works with “No AI”.",
+        names: { letter: "Notice in the stairwell", attention: "Lecture slide" },
+      }
     : { button: "样例照片", title: "用样例照片试试", hint: "演示没有接模型，用这几张代替相机。自己的照片可以用“不用 AI”。", names: { letter: "楼道里的通知", attention: "课件" } };
 
 function SamplePicker() {

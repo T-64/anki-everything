@@ -111,8 +111,7 @@ export async function coach(find: () => Element | null | undefined, title: strin
 }
 
 /** Elements whose text contains `text` */
-export const byText = (selector: string, text: string) =>
-  [...document.querySelectorAll(selector)].find((element) => element.textContent?.includes(text));
+export const byText = (selector: string, text: string) => [...document.querySelectorAll(selector)].find((element) => element.textContent?.includes(text));
 
 export function listenForTour(run: (step: string, tag: string) => Promise<void> | void) {
   addEventListener("message", (event) => {
